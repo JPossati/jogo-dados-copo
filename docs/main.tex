@@ -1,0 +1,214 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+
+\title{Jogo de dados no copo}
+\author{João Guilherme}
+\date{Dezembro de 2026}
+
+\usepackage{amsmath}
+\usepackage{amsfonts}
+
+\begin{document}
+
+\maketitle
+
+\section{Introdução}
+
+O seguinte texto tem como objetivo explicar como a matemática pode mostrar o funcionamento dos jogos de azar e o quão perigosa essa forma de entretenimento pode ser, tendo em vista o aspecto financeiro. Sendo assim, será introduzido um jogo simples de dados e suas características elementares que nos auxiliarão para o desenvolvimento teórico da Teoria de Probabilidades e, dessa forma, torna-se visível a aplicação das ideias aqui tratadas para outros jogos.
+
+A sistemática do jogo é simples. Tomam-se dois dados e os colocam em um copo e sacode-os, de maneira que o observador não sabe a posição final dos dados, e depois basta tentar acertar as faces voltadas para cima. Assim, para entrar na brincadeira deve-se pagar dois reais e, caso ganhe, haverá o retorno de  10 reais, o que dá um lucro líquido de 8 reais, mas, caso perca, fica-se sem retorno.
+
+Diante disso, antes de começar a tratar sobre a teoria, vale o esclarecimento de que não será tratada a construção da sigma-álgebra, nem uma extensa discussão sobre o espaço de probabilidade, tendo em vista que esse problema não demanda isso e, também, possibilita uma maior quantidade de leitores.
+
+\section{Espaço de Probabilidade e Distribuições}
+
+\subsection{Espaço amostral}
+
+O espaço de probabilidade $\Omega$ do nosso jogo pode ser entendido como o produto cartesiano do conjunto {1,...,6} com ele mesmo. Dessa maneira, percebe-se que a cardinalidade do nosso conjunto é 36, e cada elemento desse conjunto é um par numérico que representa as faces dos dois dados. Portanto,
+\[\Omega = \{(i,j) \mid i,j \in \{1,\dots,6\}\}\]
+perceba que esse espaço é composto por pares ordenados, de maneira que $(i,j)\neq (j,i)$ acontece. No entanto, sabe-se que na realidade isso não acontece no jogo, porque o jogador falar "2 e 3" é de fato a mesma coisa que "3 e 2". Então, apesar do espaço amostral ser composto por 36 elementos, o jogador se depara com um espaço com 21 jogadas possíveis, sendo 15 combinações distintas, advindas de $\binom{6}{2}$, e 6 duplas.
+
+Diante disso, percebe-se que a probabilidade não é igual para todas as jogadas. Quando há a saída de faces iguais temos probabilidade $\frac{1}{36}$, mas para faces distintas temos $\frac{2}{36}$, o que completa a caracterização do meu espaço, tendo em vista que,
+\[P(\Omega) = \frac{2\cdot15}{36} + \frac{6}{36} = 1\].
+
+\subsection{Distribuições}
+
+%Revisar a escrita da varial I
+Agora, precisamos entender de maneira generalizada, a probabilidade de algum determinado evento. Dessa forma, seja o $C \subseteq \Omega$ evento-aposta (fixo, escolhido antes da rodada) e seja $\omega_i \in \Omega$ o resultado da rodada $i$. Diante disso, vamos supor que nosso jogador tem um grande interesse nesse jogo e realize $n$ jogadas, portanto, cabe entender a contagem se o \textit{player} ganhou aquele lance ou perdeu. Logo, seja a variável  discreta $I$ que busca cumprir este interesse de contagem para aquele \textit{round} e, dessa forma, se a aposta é um par distinto, temos que essa variável contará a vitoria para esse caso, com probabilidade $p = \frac{2}{36}$, mas caso seja duplicado, contará com $\frac{1}{36}$. Agora, seja uma outra variável que contará quantas rodadas o jogador ganhou, em que será denominada como $S_n$.
+
+Diante dessas definições, cabe entender como funciona cada uma das variáveis. Ora, a variável $I$ será definida de maneira em que ela possa assumir apenas dois valores, 1 ou 0, em que 1 significa que o jogador ganhou (então $\omega_i \in C$) e 0 caso tenha perdido (então $\omega_i \notin C$). Com isso, uma boa estruturação seria usando função indicadora,
+\[I_i = \mathbf{1}_{\{\omega_i \in C\}}\].
+
+Então, como $I$ assume valor 1 com probabilidade $p$ ($\mathbb{P}(I_i = 1) = \mathbb{P}(\omega_i \in C) = p$) e 0 com $(1-p)$, percebe-se que essa variável possui distribuição de \textit{Bernoulli} com parâmetro $p$.
+
+Diante disso, definimos anteriormente a variável $S_n$ que conta a quantidade de vezes que o jogador ganhou. Então, faz bastante sentido defini-la como,
+\[S_n = \sum_{i=1}^n I_i\]
+em que $I_i$ indica o resultado no i-ésimo \textit{round}. Diante disso, percebe-se que o $S_n$ também pode ser entendido como n ensaios de \textit{Bernoulli}, em que cada ensaio é independente dos outros (apesar de termos subdividido o espaço de eventos possíveis em dois, casos de faces duplicadas e diferentes, temos que, para cada subconjunto possível, as rodadas não dependem da outra. Então, dentro do duplicado, ou diferente, o jogador ter ganhado uma rodada não interfere na seguinte nem na anterior em termos probabilísticos), e identicamente distribuídas. Portanto, $S_n \sim \text{Binomial}(n,p)$.
+
+Diante disso, tendo em vista que as v.a's discretas foram caracterizadas, cabe começar a discutir os valores esperados para o \textit{player} e suas variâncias.
+
+\section{Esperança e Variância}
+
+Entendemos a esperança como sendo a média que uma variável aleatória assume diante da ponderação das probabilidades, ou simplesmente o valor que esperamos as variáveis assumir (se fóssemos buscar uma definição mais informal). Assim, 
+\[\mathbb{E}[X] = \sum_{i} x_i\mathbb{P}(X = x_i)\]
+e a variância seria como a variável se distancia dessa média, tanto para mais quanto para menos. Logo,
+\[\operatorname{Var}(X) = \mathbb{E}[X^2] - (\mathbb{E}[X])^2\].
+
+No entanto, apesar de poder usar essas fórmulas, tendo em vista que elas servem para todas as distribuições, para aquelas com primeiro e segundo momento definidos, fazendo pequenas modificações para v.a's contínuas, pode-se também utilizar resultados já conhecidos para as distribuições citadas anteriormente. Então, vale lembrar que,
+\begin{table}[h]
+    \centering
+    \begin{tabular}{c|c|c}
+         \hline
+         Distribuições & Esperança & Variância\\
+         \hline
+         \textit{Bernoulli} & $p$ & $p(1-p)$\\
+         \hline
+         \textit{Binomial} & $np$ & $np(1-p)$\\
+         \hline
+    \end{tabular}
+    \caption{Principais medidas das Distribuições da $I$ e $S_n$}
+    \label{tab:medidas}
+\end{table}
+
+\subsection{Lucro}
+
+Entender agora como se comporta o lucro do jogador no longo prazo é um ponto central para entender o funcionamento dos jogos de azar e o perigo deles. Assim, defina-se a variável $X_i$ para o lucro obtido na i-ésima rodada (perceba que ele pode ser tanto positivo, quanto negativo, em caso de derrota), bem como $k$ e $a$, para pagamento e valor de aposta respectivamente (perceba que estamos definindo variáveis gerais para que, a cargo do leitor, ele possa alterar aquele valor proposto na introdução que futuramente será aplicado ao texto, de maneira que a discussão permaneça imutável, independentemente dos números). Bem, sabemos que o lucro varia de acordo com a variável $I_i$ estabelecida, de maneira que,
+\begin{itemize}
+    \item $I_i = 1$: Então, $X_i = ak$,
+    \item $I_i = 0$: Então, $X_i = -a$.
+\end{itemize}
+
+Então, podemos estabelecer as probabilidades possíveis dos valores da variável lucro. Assim, $\mathbb{P}(X_i = ak) = \mathbb{P}(I_i = 1) = p$ e $\mathbb{P}(X_i = -a) = \mathbb{P}(I_i = 0) = (1-p)$. Diante disso, podemos estabelecer $X_i = I_iak - (1-I_i)a$, assim, como temos que $X_i$ é uma transformação afim de uma \textit{Bernoulli} (quando for discutido a esperança e variância dessa variável essa informação será útil). Além disso, sem perda de generalidade, seja $ S_n^X = \sum_iX_i$ uma variável que contabiliza o lucro acumulado pelas n rodadas. Desta maneira calculando a média desse lucro
+\begin{align*}
+    \mathbb{E}[X_i] &= \mathbb{E}[I_iak-a+I_ia]\\
+    &= \mathbb{E}[I_i]ak - a+a\mathbb{E}[I_i]\\
+    &= pak-a+ap\\
+    &=(k+1)pa - a
+\end{align*}
+e sua variância,
+\begin{align*}
+    \operatorname{Var}(X_i) &= \operatorname{Var}(I_i(ak+a)-a)\\
+    &= (ak+a)^2\operatorname{Var}(I_i)\\
+    &= (ak+a)^2p(1-p)
+\end{align*}
+temos então as fórmulas que serão usadas para formar a nossa tabela comparativa.
+
+Perceba que, apesar de não apresentada as fórmulas para $S_n^X$, ela é uma transformação afim de $S_n$, tendo em vista que,
+\[S_n^X = \sum_{i=1}^nX_i = (k+1)aS_n -na\]
+
+Diante do que foi tratado, cabe discutir agora em que caso o nosso jogo seria justo. Bem, perceba que, para um determinado jogo ser tido como justo, é necessário que, no longo prazo, nem a banca, nem o jogador possua algum tipo de prejuízo. Sendo assim, usando a nossa variável lucro, seria necessário que, em valor médio (então esperança), ela não fosse positiva, porque nesse caso o jogador estaria com uma vantagem sobre a banca, nem negativa, porque aí o jogador estaria em prejuízo. Portanto, seria necessário que a esperança dessa variável seja zero.
+
+No entanto, como as regras do jogo são fixas, não se pode alterar as probabilidades para equalizar a balança. Então, resta regular a variável $k$, em que será chamada aqui de $k^*$, que se refere ao pagamento. Dessa maneira, 
+\begin{align*}
+    pak^*-a+ap &= 0\\
+    pak^* &=a-ap\\
+    k^* &= \frac{1-p}{p}
+\end{align*}
+
+Portanto, definindo $a = 2$ e $k = 4$,
+\begin{table}[h]
+    \centering
+    \begin{tabular}{c|c|c|c|c|c}
+    \hline
+         Tipo & $p$ & $k^*$ justo & k do jogo & $\mathbb{E}[X]$ & $\operatorname{Var}(X)$ \\
+         \hline
+         Distinto & $\frac{2}{36}$ & $17$ & $4$ & $-1.\overline{4}$ & $5,2469$\\ 
+         \hline
+         Duplo & $\frac{1}{36}$ & $35$ & $4$ & $-1.7\overline{2}$ & $2,7006$ \\
+    \end{tabular}
+    \caption{Tabela com os principais valores}
+    \label{tab:valores}
+\end{table}
+
+Assim, perceba que há duas informações primordiais nesta tabela. Primeiro, perceba que a esperança, então valor médio, referente ao lucro do jogador, é negativo, significando que no longo prazo o jogador perde dinheiro nas apostas (permitindo que a banca ganhe dinheiro). Segundo, para um jogo justo o valor a ser pago deveria ser muito maior que o estabelecido na introdução. Antes tínhamos estipulado um pagamento de 4 vezes o valor apostado, tendo em mente o lucro líquido, mas seria necessário realizar um pagamento de 17 a 35 vezes o valor estabelecido.
+
+\section{Análise de convergência para n jogadas}
+
+Agora que obtemos os principais valores presentes na tabela anterior, podemos entender finalmente como o jogador chega ao final do jogo, tendo em vista $n$ rodadas. Assim, tentaremos mostrar que a média do lucro acumulado de n jogadas tende para a média teórica calculada. Portanto, começaremos discutindo sobre duas desigualdades que servirão de base para os dois principais resultados que serão usados.
+
+\subsection{Desigualdade de Markov e Chebyshev}
+
+Antes de enunciar as duas desigualdades, cabe mencionar o que cada uma busca esclarecer. Assim,  a desigualdade de Markov tem como objetivo entender o distanciamento da variável em relação a sua média, tendo em vista um $t$ arbitrário, em função de uma taxa dependente do primeiro momento finito. Tendo isso em vista, a desigualdade de Chebyshev, consequência quase imediata de Markov, tem como objetivo analisar o mesmo distanciamento, mas como uma taxa em função da variância. Portanto, cabe enunciar seus resultados.
+
+\textbf{Teorema 1}(Desigualdade de Markov). Seja X uma variável aleatória não negativa. Então, para $t > 0$,
+\begin{equation}
+    \mathbb{P}(X \ge t) \leq \frac{\mathbb{E}[X]}{t}.
+\end{equation}
+e aplicando $X$ como sendo $(X - \mathbb{E}[X])^2$, temos que,
+
+\textbf{Teorema 2}(Desigualdade de Chebyshev). Seja $X$ uma variável aleatória com segundo momento finito. Então, para cada $t > 0$,
+\begin{equation}
+    \mathbb{P}(|X - \mathbb{E}[X]| \ge t) \leq \frac{\operatorname{Var}(X)}{t^2}
+\end{equation}
+
+Diante do que foi explicado, percebe-se que passando $X$ para $\frac{S_n^X}{n}$ (então, média do lucro acumulado para n rodadas), podemos analisar o quanto ele se distancia da nossa média teórica estipulada, sendo $\mu = \mathbb{E}[X_i]$. Portanto, percebe-se que é necessário calcular a variância da média dos lucros para aplicar Chebyshev. Então,
+\begin{align*}
+    \operatorname{Var}\left( \frac{S_n^X}{n} \right) &= \frac{\operatorname{Var}(S_n^X)}{n^2}\\
+    &= \frac{\operatorname{Var}(\sum_{i=1}^nX_i)}{n^2}\\
+    &= \frac{\operatorname{Var}((k+1)aS_n - na)}{n^2}\\
+    &= \frac{(k+1)^2a^2\operatorname{Var}(S_n)}{n^2}\\
+    &= \frac{(k+1)^2a^2np(1-p)}{n^2}\\
+    &= \frac{(k+1)^2a^2p(1-p)}{n}
+\end{align*}
+
+Agora, usando isso na desigualdade, chegamos que,
+\begin{align*}
+    \mathbb{P}\left(|\frac{S_n^X}{n} - \mathbb{E}[X_i]| \ge t\right) &\leq \frac{\operatorname{Var}(\frac{S_n^X}{n})}{t^2}\\
+    &\leq \frac{(k+1)^2a^2p(1-p)}{nt^2}
+\end{align*}
+e, passando o limite para $n \rightarrow \infty$ em ambos os lados da inequação e usando o teorema do confronto (probabilidade sempre é limitada por 0),
+\[\lim_{n \to \infty} \mathbb{P}\left(\left|\frac{S_n^X}{n} - \mathbb{E}[X_i]\right| \ge t\right) = 0\]
+mostrando que $\frac{S_n^X}{n} \xrightarrow{\mathbb{P}} \mu$.
+
+No entanto, esse resultado, provado em particular para o nosso caso, pode ser generalizado para outros problemas, caso provado as mesmas características. A generalização é uma lei essencial para a Teoria de Probabilidade e a Estatística. Assim, será apresentado na próxima seção.
+
+\subsection{Lei dos Grandes Números (fraca)}
+
+Perceba que queríamos entender se a média de alguma variável aleatória resultante de $n$ eventos acaba por convergir para a média teórica (entende-se média teórica como aquela resultante para $n \to \infty$). Dessa maneira, aplicamos alguns resultados conhecidos e fizemos certas manipulações para chegar no resultado. No entanto, há a Lei dos Grandes Números (versão fraca), que garante exatamente este resultado. Assim, entendido o seu propósito, vale enunciá-lo.
+
+\textbf{Lei dos Grandes Números }(fraca). Sejam $X_1,X_2,\dots$ variáveis aleatórias independentes e identicamente distribuídas com $\mu = \mathbb{E}[X_i]$ e $\operatorname{Var}(X_i)=\sigma^2 < \infty$. Se $S_n = X_1 + \dots+X_n$, então,
+\[\frac{S_n}{n} \xrightarrow{\mathbb{P}}\mu\]
+Equivalentemente, 
+\[\lim_{n \rightarrow \infty} \mathbb{P}\left(\left|\frac{S_n}{n} - \mu\right| \ge t\right) = 0\]
+
+Então, voltando para nosso problema, perceba que quando definidas as $X_i$ elas eram independentes e identicamente distribuídas. Além disso, como calculado anteriormente, tanto a esperança como a variância são finitas. Desta forma, a lei cobre o nosso problema, produzindo o mesmo resultado que chegamos, e generaliza-o para outros problemas que cubram suas hipóteses.
+
+\subsection{Teorema do Limite Central}
+
+Agora, vamos usar outro teorema que ajudará a entender a estrutura do jogo para um número grande de ensaios. Assim, antes de enunciá-lo, vamos entender a ideia por trás do resultado. 
+
+Ele busca dizer que dada a soma de várias variáveis aleatórias independentes, identicamente distribuídas e com média e variância finitas, o formato da distribuição se aproxima de uma normal, independentemente da distribuição original dessas v.a's. Tendo isso em vista, se padronizar (subtrair a média e dividir pelo desvio padrão) essa v.a dada pela soma, ela converge em distribuição para uma normal padrão.
+
+Tendo em mente essa ideia,
+
+\textbf{Teorema do Limite Central}. Seja $(X_n)_{n\ge1}$ uma sequência de variáveis aleatórias independentes e identicamente distribuídas, com média $\mu = \mathbb{E}[X_1]$ e variância $\sigma^2 = \operatorname{Var}(X_1) \in (0,\infty)$. Então,
+\[Z_n \equiv \frac{\sum_{i=1}^nX_i -n\mu}{\sqrt{\sigma^2n}} \xrightarrow{D} Z\sim N(0,1)\]
+
+Então, percebendo que as variáveis $X_i$ antes definidas são i.i.d, com primeiro e segundo momentos finitos (como calculado anteriormente), podemos fazer algumas manipulações sobre esse resultado.
+\begin{align*}
+    Z_n &= \frac{\sum_{i=1}^nX_i -n\mu}{\sqrt{\sigma^2n}}\\
+    Z_n\sqrt{\sigma^2n} &= \sum_{i=1}^nX_i - n\mu\\
+    Z_n\sqrt{\sigma^2n}+n\mu &=S_n^X 
+\end{align*}
+e como $Z_n \xrightarrow{D} N(0,1)$, para $n$ grande temos $Z_n \approx N(0,1)$. Logo, $S_n^X = \mu n + \sigma\sqrt{n}Z_n$ é uma transformação afim de uma normal, e portanto $S_n^X \approx N(n\mu,\sigma^2n)$.
+
+Então, essa normal nos traz duas informações importantes,
+\begin{itemize}
+    \item \textbf{Centro:} Perceba que o centro do sino é em $n\mu$, sendo negativo.
+    \item \textbf{Dispersão:} Se alarga em função de $\sqrt n$, tendo em vista que é $\sqrt{\sigma^2n}$.
+\end{itemize}
+Com isso, perceba que a perda esperada tende a valores cada vez mais negativos à medida que $n$ cresce (então um crescimento linear), enquanto a dispersão cresce mais devagar, com $\sqrt{n}$, de modo que o termo linear domina. Assim, realizando uma rápida conta buscando verificar se há probabilidade de o lucro ficar positivo após $n$ rodadas,
+\begin{align*}
+    \mathbb{P}(S_n^X > 0) &= \mathbb{P}(Z_n\sigma\sqrt{n} + n\mu > 0) = \mathbb{P}\left(Z_n > \frac{-n\mu}{\sigma\sqrt{n}}\right)\\
+    &\approx 1-\Phi\left(\frac{-n\mu}{\sigma\sqrt{n}}\right)
+\end{align*}
+mas como o crescimento linear é maior, impondo $n \rightarrow \infty$, temos que $\Phi\left(\frac{-n\mu}{\sigma\sqrt{n}}\right) \rightarrow 1$, tendo em vista que $\mu < 0$, e, dessa maneira,
+\[\lim_{n\rightarrow \infty}\mathbb{P}(S_n^X > 0) = 0\]
+concluindo que a probabilidade do jogador estar no lucro após $n$ rodadas tende a zero quando $n \rightarrow \infty$.
+
+\section{Conclusão}
+
+Bem, então foram discutidos todos os pontos necessários para o entendimento da teoria matemática por trás dos jogos de azar e aqui aplicado ao nosso jogo. Dessa forma, apesar do nosso jogo possuir duas formações de combinações, duplas e distintas, as hipóteses se adequam a cada caso se tratados de maneira separada, apesar das diferenças de probabilidade. Além disso, perceba que os teoremas e leis foram fundamentais para provar que a longo prazo a probabilidade do jogador estar no lucro tende a zero, tendo em vista que o valor pago nunca se iguala àquele que calculamos para o jogo justo.
+
+Assim, apesar desse ponto de vista teórico ser importante para validação matemática, podemos tratar esse mesmo problema sob o ponto de vista computacional, chegando aos mesmos resultados, mas utilizando a "força bruta". Portanto, também serão apresentados os códigos produzidos em Python para esse problema no notebook Jupyter chamado \texttt{simulacao\_dados.ipynb} disponível no repositório. Diante de tudo isso, espera-se que esse texto sirva de ponto de partida para futuras modificações e extensões por parte dos leitores a partir do arquivo \texttt{.tex}.
+\end{document}
